@@ -31,7 +31,7 @@ export default function Scene({
 
           // powerPreference: 'high-performance',
           physicallyCorrectLights: true,
-          outputEncoding: THREE.sRGBEncoding,
+          outputColorSpace: THREE.SRGBColorSpace,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.25,
         }}

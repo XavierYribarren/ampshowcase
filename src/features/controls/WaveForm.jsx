@@ -16,7 +16,6 @@ export default function WaveForm({ buffer, currentTime, duration }) {
       const data = buffer.getChannelData(0);
       const step = Math.floor(data.length / width);
       const amp = height / 2;
-      // console.log(currentTime)
       // Draw waveform
       ctx.fillStyle = '#666';
       for (let i = 0; i < width; i++) {

@@ -21,7 +21,6 @@ import {
 } from 'react-icons/md';
 import { RxLoop } from 'react-icons/rx';
 import Credits from './features/details/Credits';
-import { factory } from 'typescript';
 
 export default function App() {
   // ——— Audio engine & Faust ———
@@ -66,27 +65,14 @@ export default function App() {
   const [libLoaded, setLibLoaded] = useState(false);
 
   const [faustReady, setFaustReady] = useState(false);
-  const libfaustWasmUrl = '/libfaust/libfaust-wasm.wasm';
-
-  console.log(window)
+  const libfaustJsUrl = '/faustwasm/libfaust-wasm.js'; // + .data/.wasm à côté
 
   useEffect(() => {
     let isMounted = true;
 
-
     const loadFaust = async () => {
       try {
-
-        // await new Promise((resolve, reject) => {
-        //   const script = document.createElement('script');
-        //   script.src = '/libfaust/libfaust-wasm.js';
-        //   script.onload = resolve;
-        //   script.onerror = reject;
-        //   document.body.appendChild(script);
-        // });
-    const { LibFaust, FaustCompiler, FaustMonoDspGenerator } = window.Faust;
-
-        const module = await instantiateFaustModuleFromFile(libfaustWasmUrl);
+        const module = await instantiateFaustModuleFromFile(libfaustJsUrl);
         const lib = new LibFaust(module);
         const compiler = new FaustCompiler(lib);
         const factory = new FaustMonoDspGenerator();
@@ -94,7 +80,7 @@ export default function App() {
         if (isMounted) {
           setFaustCompiler(compiler);
           setFaustFactory(factory);
-        setFaustReady(true);
+          setFaustReady(true);
         }
       } catch (err) {
         console.error('Faust init failed:', err);
@@ -127,7 +113,6 @@ export default function App() {
     //     setFaustFactory(factory);
     //     setLibLoaded(true);
     //   })
-    //   .catch((err) => console.error('Faust init error:', err));
     return () => ctx.close();
   }, []);
 
@@ -397,13 +382,13 @@ export default function App() {
       </main>
 
       {/* 3D scene with knobs */}
-      {/* <Scene
+       <Scene
         audioContext={audioContext}
         mediaStream={destRef.current?.stream}
         sliders={sliderMeta}
         values={sliderVals}
         onDragSlider={handleSliderDrag}
-      /> */}
+      /> 
       <Credits />
 
       <div style={{ marginTop: '1rem' }} className='trackviz'>

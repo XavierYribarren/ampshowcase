@@ -86,12 +86,11 @@ const [knobComb, knobRough] = useTexture([
   const blackPlastic = useMemo(() => new THREE.MeshStandardMaterial({ color: '#222',    roughness: 0.5, roughnessMap: knobRough }), []);
   const metalMat     = useMemo(() => new THREE.MeshStandardMaterial({ metalness: 1,     roughness: 0.1 }), []);
 
-//  console.log(desc)
   return (
     <group
       {...props}
       {...bind()}
-      onPointerOver={() => { setHover(true);  toggleOrbit(true); console.log(desc) }}
+      onPointerOver={() => { setHover(true);  toggleOrbit(true); }}
       onPointerOut ={() => { setHover(false); toggleOrbit(false); }}
       dispose={null}
     >
